@@ -56,6 +56,20 @@ require("snacks").setup({
       preset = "telescope",
       cycle = false,
     },
+    icons = {
+      git = {
+        enabled   = true,
+        commit    = "󰜘 ",
+        staged    = "A ",
+        added     = "A ",
+        deleted   = "D ",
+        ignored   = "I ",
+        modified  = "M ",
+        renamed   = "R ",
+        unmerged  = "C ",
+        untracked = "U "
+      },
+    },
   },
 
   -- ============================================================
