@@ -81,10 +81,6 @@ local function toggle_inlay_hints()
   vim.lsp.inlay_hint.enable(not enabled, { bufnr = 0 })
 end
 
-local function toggle_background()
-  vim.o.background = vim.o.background == "dark" and "light" or "dark"
-end
-
 local function toggle_wrap()
   vim.wo.wrap = not vim.wo.wrap
 end
@@ -170,7 +166,6 @@ map({ "n", "v" }, "<leader>y", '"+y', opts({ desc = "Yank to system clipboard" }
 
 -- Quick toggles & diagnostics
 map("n", "<leader>i", toggle_inlay_hints, opts({ desc = "Toggle inlay hints" }))
-map("n", "<leader>tb", toggle_background, opts({ desc = "Toggle background theme" }))
 map("n", "<leader>tw", toggle_wrap, opts({ desc = "Toggle line wrap" }))
 map("n", "<leader>tr", toggle_relativenumber, opts({ desc = "Toggle relative line numbers" }))
 map("n", "<leader>td", toggle_diagnostics, opts({ desc = "Toggle diagnostics" }))

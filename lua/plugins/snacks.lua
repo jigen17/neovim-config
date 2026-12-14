@@ -72,11 +72,11 @@ require("snacks").setup({
     },
   },
 
-  -- ============================================================
-  -- DASHBOARD — startup screen
-  -- ============================================================
   dashboard = {
     enabled = true,
+    width = 44,   -- keeps left & right columns tight and centered
+    pane_gap = 6, -- clean breathing room between left and right panes
+    row = 3,      -- outer top/bottom margin
     preset = {
       header = [[
                       ⢀⣀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -110,43 +110,25 @@ require("snacks").setup({
       },
     },
     sections = {
-      -- LEFT PANE
+      -- ==========================================================
+      -- LEFT PANE (pane = 1): Header + Keymaps
+      -- ==========================================================
       {
         pane = 1,
         section = "header",
+        padding = { 1, 0 }, -- { bottom, top }: 1 blank line below snowman
       },
       {
         pane = 1,
         section = "keys",
-        indent = 1,
-        gap = 1,
-        padding = 2,
+        gap = 1,            -- even spacing across all keys including the first
+        indent = 3,         -- aligns keys neatly under the snowman
+        padding = { 2, 0 }, -- { bottom, top }: avoids double-stacking with header
       },
 
-      -- RIGHT PANE
-      {
-        pane = 2,
-        section = "terminal",
-        enabled = vim.fn.executable("colorscript") == 1,
-        cmd = "colorscript -e square; sleep .1",
-        height = 5,
-        padding = 1,
-      },
-      {
-        pane = 2,
-        icon = icon.history .. " ",
-        title = "Recent Files",
-        section = "recent_files",
-        padding = 1,
-      },
-      {
-        pane = 2,
-        limit = 5,
-        icon = icon.file .. " ",
-        title = "Projects",
-        section = "projects",
-        padding = 1,
-      },
+      -- ==========================================================
+      -- RIGHT PANE (pane = 2): Git Status
+      -- ==========================================================
       {
         pane = 2,
         icon = icon.text .. " ",
@@ -156,15 +138,13 @@ require("snacks").setup({
           return require("snacks").git.get_root() ~= nil
         end,
         cmd = "git status --short --branch --renames",
-        height = 5,
-        padding = 1,
+        height = 16,
+        padding = { 2, 2 },
         ttl = 5 * 60,
-        indent = 3,
+        indent = 2,
       },
     },
   },
-
-  -- ============================================================
   -- QUICKFILE — render the file before plugins fully attach
   -- ============================================================
   quickfile = {
