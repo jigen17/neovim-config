@@ -64,6 +64,10 @@ conform.setup({
     if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
       return
     end
+    -- formatter configs can execute code: only auto-run in trusted folders
+    if not require("core.trust").is_trusted(vim.api.nvim_buf_get_name(bufnr)) then
+      return
+    end
     return {
       timeout_ms = 1000,
       lsp_format = "fallback",
@@ -72,6 +76,7 @@ conform.setup({
 
   -- Optional per-formatter tweaks
   formatters = {
+    biome = { require_cwd = true }, -- only in projects with a biome config
     shfmt = {
       prepend_args = { "-i", "2", "-ci" },
     },
@@ -82,7 +87,7 @@ conform.setup({
 })
 
 -- Manual format keymap (works in normal and visual/range mode)
-vim.keymap.set({ "n", "v" }, "<leader>f", function()
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
   conform.format({
     async = true,
     lsp_format = "fallback",

@@ -3,6 +3,18 @@
 -- NOTE: nvim-treesitter's current branch (the only one supporting Neovim 0.12)
 -- explicitly does not support lazy-loading, so this stays eager. Parser
 -- compilation needs `gcc` and `tree-sitter` on PATH (both installed via scoop).
+-- rebuild parsers when the plugin updates (must be registered before pack.add)
+vim.api.nvim_create_autocmd("PackChanged", {
+  callback = function(ev)
+    if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+      if not ev.data.active then
+        vim.cmd.packadd("nvim-treesitter")
+      end
+      vim.cmd("TSUpdate")
+    end
+  end,
+})
+
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 
 require("nvim-treesitter").setup({
@@ -41,7 +53,7 @@ local parsers = {
 -- `tree-sitter build` picks MSVC's cl.exe when it can find VS Build Tools
 -- (installed here, but vcvars never runs, so cl always fails). Point it at gcc
 -- explicitly — mingw is on PATH via scoop.
-if vim.fn.executable("gcc") == 1 then
+if vim.fn.has("win32") == 1 and vim.fn.executable("gcc") == 1 then
 	vim.env.CC = "gcc"
 end
 

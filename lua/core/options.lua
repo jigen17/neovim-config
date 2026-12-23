@@ -1,4 +1,4 @@
--- lua/raven/core/options.lua
+-- lua/core/options.lua
 local opt = vim.opt
 local g = vim.g
 
@@ -35,11 +35,10 @@ opt.smartindent = true
 -- Search
 opt.ignorecase = true
 opt.smartcase = true
-opt.hlsearch = false
+opt.hlsearch = true
 opt.incsearch = true
 
 -- Behavior
-opt.clipboard = "unnamedplus"
 opt.mouse = "a"
 opt.undofile = true
 opt.undodir = vim.fn.stdpath("data") .. "/undo"
@@ -59,9 +58,19 @@ opt.foldmethod = "expr"
 opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 opt.foldtext = ""
 opt.foldlevel = 99
-opt.foldlevelstart = 1
+opt.foldlevelstart = 99
 opt.foldnestmax = 4
 
 
 opt.laststatus = 3
 opt.showmode = false
+opt.confirm = true -- ask before discarding changes
+opt.modeline = false -- files can't set editor options
+opt.exrc = false -- no project-local config
+opt.winborder = "rounded"
+opt.completeopt = { "menuone", "noselect", "popup" }
+
+-- unused remote plugin providers
+for _, p in ipairs({ "node", "perl", "python3", "ruby" }) do
+  g["loaded_" .. p .. "_provider"] = 0
+end

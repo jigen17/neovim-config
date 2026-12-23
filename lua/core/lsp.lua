@@ -5,49 +5,49 @@
 -- runs). vim.schedule runs it right after the first screen, so neither startup
 -- nor the first keypress is ever delayed by it.
 vim.schedule(function()
-	local mason_ok, mason = pcall(require, "mason")
-	if mason_ok then
-		mason.setup()
-	else
-		vim.notify("mason.nvim not found; LSP servers must already be on PATH", vim.log.levels.WARN)
-	end
+  local mason_ok, mason = pcall(require, "mason")
+  if mason_ok then
+    mason.setup()
+  else
+    vim.notify("mason.nvim not found; LSP servers must already be on PATH", vim.log.levels.WARN)
+  end
 
-	-- Installs any missing LSP servers after startup (and re-enables installed ones).
-	local mason_lspconfig_ok, mason_lspconfig = pcall(require, "mason-lspconfig")
-	if mason_lspconfig_ok then
-		mason_lspconfig.setup({
-			ensure_installed = { "lua_ls", "rust_analyzer", "clangd", "ts_ls" },
-		})
-	end
+  -- Installs any missing LSP servers after startup (and re-enables installed ones).
+  local mason_lspconfig_ok, mason_lspconfig = pcall(require, "mason-lspconfig")
+  if mason_lspconfig_ok then
+    mason_lspconfig.setup({
+      automatic_enable = false, -- vim.lsp.enable below handles it
+      ensure_installed = { "lua_ls", "rust_analyzer", "clangd", "ts_ls" },
+    })
+  end
 end)
 
 vim.lsp.enable({
-	"lua_ls",
-	"rust_analyzer",
-	"clangd",
-	"ts_ls",
+  "lua_ls",
+  "rust_analyzer",
+  "clangd",
+  "ts_ls",
 })
 
 vim.diagnostic.config({
-	virtual_lines = true,
-	-- virtual_text = true,
-	underline = true,
-	update_in_insert = false,
-	severity_sort = true,
-	float = {
-		border = "rounded",
-		source = true,
-	},
-	signs = {
-		text = {
-			[vim.diagnostic.severity.ERROR] = "󰅚 ",
-			[vim.diagnostic.severity.WARN] = "󰀪 ",
-			[vim.diagnostic.severity.INFO] = "󰋽 ",
-			[vim.diagnostic.severity.HINT] = "󰌶 ",
-		},
-		numhl = {
-			[vim.diagnostic.severity.ERROR] = "ErrorMsg",
-			[vim.diagnostic.severity.WARN] = "WarningMsg",
-		},
-	},
+  virtual_lines = true,
+  -- virtual_text = true,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+  float = {
+    source = true,
+  },
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = "󰅚 ",
+      [vim.diagnostic.severity.WARN] = "󰀪 ",
+      [vim.diagnostic.severity.INFO] = "󰋽 ",
+      [vim.diagnostic.severity.HINT] = "󰌶 ",
+    },
+    numhl = {
+      [vim.diagnostic.severity.ERROR] = "ErrorMsg",
+      [vim.diagnostic.severity.WARN] = "WarningMsg",
+    },
+  },
 })

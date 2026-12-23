@@ -23,7 +23,7 @@ vim.pack.add({
 --
 --  * persists the last scheme
 --  * restores it on startup, setting 'background' first
---  * <leader>tb toggles the dark/light side of the *same* theme
+--  * <leader>ub toggles the dark/light side of the *same* theme
 --
 -- Two gotchas this exists for:
 --  1. Neovim does not re-source a colorscheme when 'background' changes, so
@@ -37,7 +37,7 @@ local state = vim.fn.stdpath("data") .. "/colorscheme.txt"
 -- dark scheme -> its light counterpart. Themes that follow 'background'
 -- themselves map to themselves. Extend this freely.
 local light_variant = {
-  onedark = "onelight",
+  onedark = "onedark",
   tokyonight = "tokyonight", -- day/night styles follow 'background'
   catppuccin = "catppuccin-latte",
   ["rose-pine"] = "rose-pine-dawn",
@@ -45,7 +45,6 @@ local light_variant = {
   nightfox = "dayfox",
   gruvbox = "gruvbox",
   everforest = "everforest",
-  nordic = "nordic",
 }
 
 -- variant name -> base name used to look up a light/dark counterpart
@@ -174,17 +173,16 @@ local function toggle()
 
   if normal_bg() == before then
     vim.notify(
-      ("`%s` has no light/dark counterpart; pick a themed pair with <leader>th"):format(target),
+      ("`%s` has no light/dark counterpart; pick a themed pair with <leader>ut"):format(target),
       vim.log.levels.WARN
     )
   end
 end
 
 -- keep 'background' and the saved scheme in sync even when a scheme is applied
--- from somewhere else (e.g. the snacks <leader>th picker)
+-- from somewhere else (e.g. the snacks <leader>ut picker)
 vim.api.nvim_create_autocmd("ColorScheme", {
   callback = function(args)
-    vim.g.color_scheme = args.match
     save(args.match)
     local implied = implied_background(args.match)
     if implied then
@@ -199,6 +197,6 @@ load_saved("tokyonight")
 -- Keymaps
 --------------------------------------------------------------------
 
-vim.keymap.set("n", "<leader>tb", toggle, { desc = "Toggle background theme" })
+vim.keymap.set("n", "<leader>ub", toggle, { desc = "Toggle background theme" })
 
--- Colorscheme picker lives in plugins/snacks.lua as <leader>th
+-- Colorscheme picker lives in plugins/snacks/maps.lua as <leader>ut

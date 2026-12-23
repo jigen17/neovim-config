@@ -154,5 +154,4 @@ require("lualine").setup({
       },
     },
   },
-  extensions = { "lazy", "fzf" },
 })

@@ -2,8 +2,7 @@
 -- Saves automatically on exit; restore is manual, so startup never hijacks
 -- your buffers with a session you didn't ask for.
 --
--- pack.add + setup run on the first keypress — see plugins/flash.lua for
--- why (saves ~98ms of startup).
+-- Loads when the first file is read (so exit-saving is armed), or on a keypress.
 local loaded = false
 local function load()
 	if loaded then
@@ -15,6 +14,8 @@ local function load()
 		dir = vim.fn.stdpath("data") .. "/sessions/",
 	})
 end
+
+vim.api.nvim_create_autocmd("BufReadPre", { once = true, callback = load })
 
 local map = vim.keymap.set
 map("n", "<leader>sr", function()

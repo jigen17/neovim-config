@@ -31,6 +31,11 @@ local function delete_current_buffer(force)
   local current = vim.api.nvim_get_current_buf()
   local bufs = get_listed_buffers()
 
+  if vim.bo[current].modified and not force then
+    vim.notify("Unsaved changes (<leader>bD to force)", vim.log.levels.WARN)
+    return
+  end
+
   if #bufs <= 1 then
     vim.cmd("enew")
     if current ~= vim.api.nvim_get_current_buf() then
@@ -100,7 +105,7 @@ map("n", "<C-s>", "<cmd>write<CR>", opts({ desc = "Save file" }))
 map("i", "<C-s>", "<cmd>write<CR><Esc>", opts({ desc = "Save file and return to normal mode" }))
 map("n", "<leader>wS", "<cmd>wall<CR>", opts({ desc = "Save all modified buffers" }))
 map("n", "<leader>q", "<cmd>quit<CR>", opts({ desc = "Quit current window" }))
-map("n", "<leader>Q", "<cmd>qa!<CR>", opts({ desc = "Quit Neovim without saving" }))
+map("n", "<leader>Q", "<cmd>confirm qa<CR>", opts({ desc = "Quit Neovim" }))
 
 -- Window navigation & resizing
 map("n", "<C-h>", "<C-w>h", opts({ desc = "Move to left window" }))
@@ -122,7 +127,7 @@ map("n", "<leader>wo", "<cmd>only<CR>", opts({ desc = "Close all other windows" 
 map("n", "<leader>wnh", "<cmd>new<CR>", opts({ desc = "New empty horizontal window" }))
 map("n", "<leader>wnv", "<cmd>vnew<CR>", opts({ desc = "New empty vertical window" }))
 
--- Buffer navigation & cleanup
+-- Buffers
 for i = 1, 9 do
   map("n", "<leader>b" .. i, function()
     local bufs = get_listed_buffers()
@@ -136,12 +141,12 @@ end
 
 map("n", "<leader>bd", function() delete_current_buffer(false) end, opts({ desc = "Delete current buffer" }))
 map("n", "<leader>bD", function() delete_current_buffer(true) end, opts({ desc = "Force delete current buffer" }))
-map("n", "<leader>bdl", function() close_relative_buffers("left", false) end, opts({ desc = "Close buffers to the left" }))
-map("n", "<leader>bdr", function() close_relative_buffers("right", false) end, opts({ desc = "Close buffers to the right" }))
-map("n", "<leader>bdo", function() close_relative_buffers("others", false) end, opts({ desc = "Close all other buffers" }))
+map("n", "<leader>bh", function() close_relative_buffers("left", false) end, opts({ desc = "Close buffers to the left" }))
+map("n", "<leader>bl", function() close_relative_buffers("right", false) end, opts({ desc = "Close buffers to the right" }))
+map("n", "<leader>bo", function() close_relative_buffers("others", false) end, opts({ desc = "Close all other buffers" }))
 map("n", "<leader>bp", "<cmd>bprevious<CR>", opts({ desc = "Previous buffer" }))
 map("n", "<leader>bn", "<cmd>bnext<CR>", opts({ desc = "Next buffer" }))
-map("n", "<leader>bnn", "<cmd>enew<CR>", opts({ desc = "New empty buffer" }))
+map("n", "<leader>be", "<cmd>enew<CR>", opts({ desc = "New empty buffer" }))
 map("n", "<leader>bsv", "<cmd>vsplit | bnext<CR>", opts({ desc = "Open next buffer in vertical split" }))
 map("n", "<leader>bsh", "<cmd>split | bnext<CR>", opts({ desc = "Open next buffer in horizontal split" }))
 
@@ -156,7 +161,7 @@ map("v", "<A-j>", ":m '>+1<CR>gv=gv", opts({ desc = "Move selection down" }))
 map("v", "<A-k>", ":m '<-2<CR>gv=gv", opts({ desc = "Move selection up" }))
 
 map("n", "<leader>d", "<cmd>t .<CR>", opts({ desc = "Duplicate line" }))
-map("v", "<leader>d", ":t '>+1<CR>", opts({ desc = "Duplicate selection" }))
+map("v", "<leader>d", ":t '><CR>", opts({ desc = "Duplicate selection" }))
 
 map("n", "<leader>x", '"_dd', opts({ desc = "Delete line without yanking" }))
 map("v", "<leader>x", '"_d', opts({ desc = "Delete selection without yanking" }))
@@ -164,12 +169,10 @@ map("n", "<leader>p", '"+p', opts({ desc = "Paste from system clipboard after cu
 map("n", "<leader>P", '"+P', opts({ desc = "Paste from system clipboard before cursor" }))
 map({ "n", "v" }, "<leader>y", '"+y', opts({ desc = "Yank to system clipboard" }))
 
--- Quick toggles & diagnostics
-map("n", "<leader>i", toggle_inlay_hints, opts({ desc = "Toggle inlay hints" }))
-map("n", "<leader>tw", toggle_wrap, opts({ desc = "Toggle line wrap" }))
-map("n", "<leader>tr", toggle_relativenumber, opts({ desc = "Toggle relative line numbers" }))
-map("n", "<leader>td", toggle_diagnostics, opts({ desc = "Toggle diagnostics" }))
+-- <leader>l — LSP
+map("n", "<leader>li", toggle_inlay_hints, opts({ desc = "Toggle inlay hints" }))
 
-map("n", "[d", vim.diagnostic.goto_prev, opts({ desc = "Previous diagnostic" }))
-map("n", "]d", vim.diagnostic.goto_next, opts({ desc = "Next diagnostic" }))
---map("n", "<leader>e", vim.diagnostic.open_float, opts({ desc = "Show line diagnostic float" }))
+-- <leader>u — UI toggles
+map("n", "<leader>uw", toggle_wrap, opts({ desc = "Toggle line wrap" }))
+map("n", "<leader>un", toggle_relativenumber, opts({ desc = "Toggle relative line numbers" }))
+map("n", "<leader>ud", toggle_diagnostics, opts({ desc = "Toggle diagnostics" }))

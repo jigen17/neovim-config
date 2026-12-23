@@ -9,16 +9,17 @@ require("which-key").setup({
     separator = "➜",
     group = "+",
   },
+  -- Every leader map lives under one of these groups:
+  -- c = Code, l = LSP, f = Find, g = Git, u = UI, b = Buffers,
+  -- w = Windows, s = Session.
   spec = {
-    { "<leader>f", group = "Find / File" },
+    { "<leader>b", group = "Buffers" },
+    { "<leader>c", group = "Code" },
+    { "<leader>f", group = "Find" },
     { "<leader>g", group = "Git" },
     { "<leader>l", group = "LSP" },
-    { "<leader>t", group = "Toggle / Theme" },
-    { "<leader>n", group = "Neovim" },
-    { "<leader>h", group = "Help" },
-    { "<leader>k", group = "Keymaps" },
-    { "<leader>m", group = "Man" },
-    { "<leader>c", group = "Code" },
     { "<leader>s", group = "Session" },
+    { "<leader>u", group = "UI" },
+    { "<leader>w", group = "Windows" },
   },
 })
