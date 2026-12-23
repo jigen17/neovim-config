@@ -125,6 +125,11 @@ require("snacks").setup({
         indent = 3,         -- aligns keys neatly under the snowman
         padding = { 2, 0 }, -- { bottom, top }: avoids double-stacking with header
       },
+      {
+        pane = 1,
+        section = "loadtime",
+        padding = { 1, 0 },
+      },
 
       -- ==========================================================
       -- RIGHT PANE (pane = 2): Git Status
@@ -271,6 +276,26 @@ require("snacks").setup({
     },
   },
 })
+
+-- Dashboard section: how long plugin loading took. The clock starts in
+-- init.lua (before require("plugins")) and is stamped at VimEnter — i.e.
+-- everything startup actually waited on. Deferred plugins (see the `later`
+-- table in plugins/init.lua) finish in the background right after and are
+-- deliberately not counted: the screen never waits on them.
+-- (snacks' built-in "startup" section needs lazy.stats, which we don't have.)
+require("snacks.dashboard").sections.loadtime = function()
+	local ms = vim.g.plugins_ms
+	if not ms then
+		return nil
+	end
+	return {
+		align = "center",
+		text = {
+			{ "⚡ plugins in ", hl = "footer" },
+			{ ("%.0f ms"):format(ms), hl = "special" },
+		},
+	}
+end
 
 local map = vim.keymap.set
 

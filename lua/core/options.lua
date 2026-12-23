@@ -5,6 +5,15 @@ local g = vim.g
 --Global
 g.mapleader = " "
 g.maplocalleader = " "
+
+-- Mason's shims must be on PATH before any LSP client spawns — that happens
+-- while startup files are still being read. mason.setup() also prepends this,
+-- but it is deferred to VimEnter now (see core/lsp.lua), so do it here.
+local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"
+if vim.uv.fs_stat(mason_bin) and not (vim.env.PATH or ""):find(mason_bin, 1, true) then
+	vim.env.PATH = mason_bin .. (vim.fn.has("win32") == 1 and ";" or ":") .. (vim.env.PATH or "")
+end
+
 -- UI
 opt.termguicolors = true
 opt.number = true

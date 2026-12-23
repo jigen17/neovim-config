@@ -18,5 +18,7 @@ require("which-key").setup({
     { "<leader>h", group = "Help" },
     { "<leader>k", group = "Keymaps" },
     { "<leader>m", group = "Man" },
+    { "<leader>c", group = "Code" },
+    { "<leader>s", group = "Session" },
   },
 })
