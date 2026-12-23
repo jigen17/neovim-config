@@ -44,6 +44,7 @@ opt.undofile = true
 opt.undodir = vim.fn.stdpath("data") .. "/undo"
 opt.swapfile = false
 opt.backup = false
+opt.clipboard = "unnamedplus" -- yank/delete/change also reach the system clipboard
 
 -- Performance
 opt.updatetime = 250
